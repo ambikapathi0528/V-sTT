@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.ambikapathi0528.twa",
+        "sha256_cert_fingerprints": ["55:79:EC:28:B4:13:63:99:8A:FB:CA:4B:60:53:88:6E:95:CB:B4:62:2A:71:C5:A1:51:D6:97:B4:43:00:56:4D"]
+      }
+    }]
