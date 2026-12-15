@@ -1,0 +1,126 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4eadb">
+  <title>V</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="header-actions">
+        <span class="today-label" id="headerDate"></span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+          <span id="themeIcon">☾</span>
+          <span id="themeText">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-button active" data-page="timetable" type="button">
+          <span>▦</span> Timetable
+        </button>
+        <button class="nav-button" data-page="free" type="button">
+          <span>☕</span> Free periods
+        </button>
+      </nav>
+
+      <section id="timetablePage" class="page-section">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow"></p>
+            <h2 id="selectedDayTitle">Monday</h2>
+          </div>
+          <span class="today-chip" id="todayChip">TODAY</span>
+        </div>
+
+        <div class="day-picker" id="dayPicker" aria-label="Choose a day">
+          <button data-day="mon" type="button">MON</button>
+          <button data-day="tue" type="button">TUE</button>
+          <button data-day="wed" type="button">WED</button>
+          <button data-day="thu" type="button">THU</button>
+          <button data-day="fri" type="button">FRI</button>
+          <button data-day="sat" type="button">SAT</button>
+        </div>
+
+        <div class="saturday-control hidden" id="saturdayControl">
+          <label for="saturdayTemplate">
+            Saturday follows which day?
+          </label>
+          <select id="saturdayTemplate">
+            <option value="mon">Monday</option>
+            <option value="tue">Tuesday</option>
+            <option value="wed">Wednesday</option>
+            <option value="thu">Thursday</option>
+            <option value="fri">Friday</option>
+          </select>
+        </div>
+
+        <div class="day-summary" id="daySummary"></div>
+        <div class="class-list" id="classList"></div>
+
+        <div class="empty-day hidden" id="holidayMessage">
+          <div class="empty-icon">☀</div>
+          <h3>Sunday is a holiday</h3>
+          <p>Enjoy your day off. Your weekday timetable will be here when college resumes.</p>
+        </div>
+
+        <p class="save-note" id="saveNote">
+          
+        </p>
+      </section>
+
+      <section id="freePage" class="page-section hidden">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">TIME BETWEEN CLASSES</p>
+            <h2>Free periods</h2>
+          </div>
+          <span class="free-count" id="freeCount">0 gaps</span>
+        </div>
+
+        <div class="day-picker free-day-picker" id="freeDayPicker" aria-label="Choose a day for free periods">
+          <button data-day="mon" type="button">MON</button>
+          <button data-day="tue" type="button">TUE</button>
+          <button data-day="wed" type="button">WED</button>
+          <button data-day="thu" type="button">THU</button>
+          <button data-day="fri" type="button">FRI</button>
+          <button data-day="sat" type="button">SAT</button>
+        </div>
+
+        <div class="saturday-control hidden" id="freeSaturdayControl">
+          <label for="freeSaturdayTemplate">Saturday follows</label>
+          <select id="freeSaturdayTemplate">
+            <option value="mon">Monday</option>
+            <option value="tue">Tuesday</option>
+            <option value="wed">Wednesday</option>
+            <option value="thu">Thursday</option>
+            <option value="fri">Friday</option>
+          </select>
+        </div>
+
+        <div id="freeList" class="free-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span></span>
+      <span class="footer-dot">✦</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
